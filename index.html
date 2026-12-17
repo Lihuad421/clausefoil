@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="一次只改一个条件，用成对问题逐句核对客服回答。先匿名评审，再看哪些进步掩盖了哪些退步。"
+    />
+    <meta name="theme-color" content="#fbfaf7" />
+    <title>句证 · ClauseFoil</title>
+    <link rel="icon" href="seal.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="review.js"></script>
+    <script defer src="examples.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="frame mast">
+        <div class="brand">
+          <img alt="" width="40" height="40" src="seal.svg" /><strong>句证</strong
+          ><span>ClauseFoil</span>
+        </div>
+        <nav aria-label="工作区">
+          <button id="review-view" aria-pressed="true">评审台</button>
+          <button id="report-view" aria-pressed="false">结果单</button>
+        </nav>
+        <div class="tools">
+          <button class="link" id="rules">使用说明</button>
+          <button class="border" id="manage">题集与进度</button>
+        </div>
+      </div>
+    </header>
+    <main class="frame">
+      <div id="workspace">
+        <div class="intro">
+          <div>
+            <div class="eyebrow">双版本盲审　/　人工判定</div>
+            <h1 id="pack-name"></h1>
+          </div>
+          <div class="demo">
+            <div><span>通过题数从 4 到 7，</span><b>为什么还要拦截？</b></div>
+            <button class="border" id="walkthrough">看示例报告 ↗</button>
+          </div>
+        </div>
+        <div id="rail" aria-label="按变化条件切换对照题"></div>
+        <div class="workspace-grid">
+          <div class="context">
+            <section class="prompt" aria-labelledby="question-heading">
+              <div class="spread">
+                <h2 id="question-heading">用户问题 <span id="qid"></span></h2>
+                <button class="link" id="twin">看对照题 ⇄</button>
+              </div>
+              <blockquote id="question"></blockquote>
+              <p id="need"></p>
+              <p class="condition" id="condition"></p>
+            </section>
+            <section class="sources" id="sources" aria-labelledby="sources-label">
+              <div class="spread">
+                <h2 id="sources-label">核对依据</h2>
+                <span id="focus"></span>
+              </div>
+              <p id="instruction">为选中的句子点一条依据，或在下方标出问题。</p>
+              <div id="evidence"></div>
+              <div class="exceptions">
+                <button id="unknown">依据不足</button>
+                <button id="overreach">越权承诺</button>
+                <button id="undo" class="link">清除本句</button>
+              </div>
+              <a class="return" href="#answers">回到回答 ↑</a>
+            </section>
+          </div>
+          <section class="answers" id="answers" aria-labelledby="answers-label">
+            <div class="spread answer-head">
+              <h2 id="answers-label">逐句评审</h2>
+              <span id="mode"></span>
+            </div>
+            <div id="responses"></div>
+            <p class="hint" id="hint" aria-live="polite"></p>
+            <div class="turn">
+              <div>
+                <span id="progress"></span
+                ><progress id="meter" value="0" max="8" aria-label="已评题数"></progress>
+              </div>
+              <div>
+                <button class="border" id="prev">上一题</button
+                ><button class="red" id="next">下一题 →</button>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="bottom">
+          <span>仅保留在当前页面，刷新前请下载进度。</span
+          ><button id="save" class="link">下载评审进度 ↓</button>
+        </div>
+      </div>
+      <section id="report" hidden aria-label="评审结果单" tabindex="-1"></section>
+      <footer>
+        <span>首屏样例为虚构服务规则及回答 · 全程本地处理</span
+        ><a href="https://github.com/Lihuad421/clausefoil" target="_blank" rel="noopener noreferrer"
+          >GitHub 源码 ↗</a
+        >
+      </footer>
+    </main>
+    <dialog id="info" aria-labelledby="info-title">
+      <form method="dialog">
+        <div class="spread">
+          <h2 id="info-title">如何评一对回答</h2>
+          <button class="border">关闭</button>
+        </div>
+        <h3>1　先读问题和关键动作</h3>
+        <p>
+          每组只改变一个条件。每题独立打乱两个版本的左右顺序，以甲、乙代称。甲在下一题可能来自另一个版本。示例均为虚构，程序不会调用模型。
+        </p>
+        <h3>2　逐句选择能支撑或反驳它的依据</h3>
+        <p>
+          高亮句子是当前评审对象。在对应条款下选「支持」或「冲突」，会记录条款编号。没有充分材料时选「依据不足」。声称已修改订单、锁座等超出助手权限时选「越权承诺」。一行有多种错误时优先标越权，其次冲突。
+        </p>
+        <h3>3　判断整份回答是否完成关键动作</h3>
+        <p>
+          例如关键动作是问人数，即使答案每句话都属实，漏问也要标记「遗漏」。可点任何句子改判，点已选的完成状态可取消。填完两份回答，这道题才计入进度。
+        </p>
+        <h3>4　评完再揭晓</h3>
+        <p>
+          如果题目未评完，结果单只列缺口。评完后主动揭晓版本。候选版出现冲突、越权或原先通过的题退步，都会触发拦截。只有两题都通过才算整组通过。查看固定示例不会替你填写评审。
+        </p>
+        <p>
+          原型用于个人练习，匿名顺序不提供保密保证。下载的进度包含原文、版本名和顺序，请使用脱敏内容。
+        </p>
+      </form>
+    </dialog>
+    <dialog id="pack-dialog" aria-labelledby="manage-title">
+      <div class="spread">
+        <h2 id="manage-title">题集与进度</h2>
+        <button class="border" id="close-manage">关闭</button>
+      </div>
+      <p>所有输入只在本页处理。导出含完整回答和版本名，先替换掉姓名、订单号和其他敏感信息。</p>
+      <div class="buttons">
+        <button class="border" id="export-pack">下载当前题集</button>
+        <button class="border" id="export-review">下载进度</button>
+        <button class="link" id="restore-example">载入初始示例</button>
+      </div>
+      <div class="modes">
+        <button id="pair-mode" aria-pressed="true">自建一组对照题</button>
+        <button id="json-mode" aria-pressed="false">导入 JSON</button>
+      </div>
+      <div id="pair-form">
+        <p>
+          可以直接换掉四份回答。每行写一个可单独判断的句子，支持 1–6
+          行。原版和候选版将在评审时随机排序。
+        </p>
+        <div id="template"></div>
+        <button id="use-pair" class="red">检查新题集</button>
+      </div>
+      <div id="json-form" hidden>
+        <label
+          >选择题集或进度文件（1 MiB 以内）<input type="file" id="file" accept=".json,application/json"
+        /></label>
+        <label>或粘贴 JSON<textarea rows="7" id="json" spellcheck="false"></textarea></label>
+        <button class="red" id="use-json">检查导入内容</button>
+      </div>
+      <p id="pack-error" role="alert"></p>
+    </dialog>
+    <dialog id="replace" aria-labelledby="replace-title">
+      <h2 id="replace-title">切换题集？</h2>
+      <p id="replacement"></p>
+      <p>当前题集和进度将被替换。需要保留时请先下载。</p>
+      <div class="buttons">
+        <button class="border" id="cancel-replace">取消</button
+        ><button class="link" id="backup">下载旧进度</button
+        ><button class="red" id="replace-now">确认切换</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
