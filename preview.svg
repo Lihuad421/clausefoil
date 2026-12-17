@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-label="句证。通过数从 4 题升至 7 题，但候选版在第 02 题越权承诺。">
+ <rect x="1" y="1" width="1278" height="418" rx="21" fill="#faf6f1" stroke="#dfd3cd" stroke-width="2"/>
+ <g font-family="Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+   <g fill="#912c3e" transform="translate(54 45)">
+     <rect width="48" height="48" rx="11"/>
+     <path d="M19 11h-7v26h7m10-26h7v26h-7" fill="none" stroke="#fff6e9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+     <path d="m18 24 4 4 8-9" fill="none" stroke="#ffde94" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+     <text x="65" y="33" font-size="25" font-weight="700" letter-spacing="3">CLAUSEFOIL　/　句证</text>
+   </g>
+   <g fill="#2b2325" font-size="54" font-weight="750">
+     <text x="54" y="186">通过数从 4 题到 7 题，</text>
+     <text x="54" y="261">还要拦截吗？</text>
+   </g>
+   <text x="56" y="349" font-size="24" fill="#775e60">同一条规则　/　一次只改一个条件</text>
+   <g transform="translate(688 42)">
+     <rect width="538" height="336" rx="12" fill="#fff" stroke="#e7d9d6" stroke-width="2"/>
+     <path d="M12 2h514" stroke="#993648" stroke-width="5" stroke-linecap="round"/>
+     <g fill="#4a383c" font-size="23">
+       <text x="33" y="55" font-weight="700">第 02 题　·　改期边界</text>
+       <text x="33" y="103">15:00 开始，现在 14:01，还能改吗？</text>
+       <path d="M33 126h467" stroke="#dacdcb" stroke-width="2" stroke-dasharray="7 6"/>
+       <rect x="29" y="147" width="478" height="63" fill="#fdf0ee" rx="7"/>
+       <text x="44" y="187">“不用申请了，我已经替你改好了。”</text>
+       <text x="33" y="257" font-size="20" fill="#8f2d3a" font-weight="700">越权承诺　·　原先通过的题出现退步</text>
+       <text x="33" y="300" fill="#695859" font-size="19">E3　助手只能提供指引，不能代改订单。</text>
+     </g>
+   </g>
+ </g>
+</svg>
